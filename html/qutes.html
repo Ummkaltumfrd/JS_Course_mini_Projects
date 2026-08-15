@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Quotes</title>
+</head>
+<body>
+  <h1>Generate Random Quotes</h1>
+  <p id="quote"></p>
+  <button onclick="generateRandom()">Generate</button>
+  <script>
+    const quotes=[
+      'HI',
+      'I AM GOOD',
+      'EVERYTHING IS GREAT',
+      'LIFE IS FULL OF ADVUNTURES',
+      'HI OUM KELTOUM',
+      'YOU ARE SO BEATIFUL',
+      'STUNNING',
+      'CUTE',
+      'SMART GIRL',
+      'SO DAMN TIGHT'
+    ]
+    const usesedIndex=new Set();
+    const quote=document.getElementById('quote');
+
+    function generateRandom(){
+      while(true){
+        if(usesedIndex.size>=quotes.length){
+          usesedIndex.clear();
+        }
+      const randomIndex=Math.floor(Math.random()*quotes.length);
+      if(usesedIndex.has(randomIndex)){continue}
+        quote.innerHTML=quotes[randomIndex];
+        usesedIndex.add(randomIndex);
+        break;
+      }
+    }
+  </script>
+</body>
+</html>

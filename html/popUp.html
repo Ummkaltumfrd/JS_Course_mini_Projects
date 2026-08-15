@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pop Up</title>
+  <style>
+    *{
+      padding: 0;
+      margin:0;
+      box-sizing: border-box;
+    }
+    .container{
+      background-color: rgb(43, 74, 120);
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    button{
+      padding: 10px;
+      background-color: #fff;
+      border: 0;
+      outline: 0;
+      border-radius: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .popup{
+      width: 400px;
+      background-color: #fff;
+      position: absolute;
+      top: 0%;
+      left: 50%;
+      border-radius: 6px;
+      transform: translate(-50%,-50%) scale(0.1);
+      text-align: center;
+      padding: 0 30px 30px;
+      color: #333;
+       visibility: hidden;
+       transition: transform 0.4s, top  0.4s ;
+    }
+    .popup img{
+      width: 100px;
+      margin-top:-50px ;
+      border-radius: 50%; 
+      box-shadow: 0 2px 5px rgb(0, 0, 0,0.2);
+    }
+    .popup h2{
+      font-size: 38px;
+      font-weight: 500;
+      margin: 30px 0 10px;
+    }
+    .popup button{
+      width: 100%;
+      margin-top: 50px;
+      padding: 10px 0;
+      background-color: #6fd649;
+      color: #fff;
+      border: 0;
+      outline: 0;
+      font-size: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+       box-shadow: 0 2px 5px rgb(0, 0, 0,0.2);
+    }
+    .open-popup{
+      visibility:visible;
+      top: 50%;
+      transform: translate(-50%,-50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+  <button type="submit" onclick="openPopup()">Submit</button>
+  <div class="popup" id="popup">
+    <img src="../img/404-tick.png">
+    <h2>Thank you</h2>
+    <p>Your details are Successfly submitted,thanks!</p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+  </div>
+
+  <script>
+let popup=document.getElementById('popup');
+
+  function openPopup(){
+    popup.classList.add('open-popup');
+  }
+  function closePopup(){
+    popup.classList.remove('open-popup');
+  }
+  </script>
+</body>
+</html>

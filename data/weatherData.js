@@ -1,0 +1,45 @@
+ export let weather=[{
+  id:1,
+  img:'../img/Sun.png',
+  degree:12,
+  cityName:'Constantine',
+  weatherMood:'sunny',
+  wind:15,
+  humidity:50
+},
+{
+  id:2,
+  img:'../img/cloudy.png',
+  cityName:'Annaba',
+  degree:22,
+  weatherMood:'cloudy',
+  wind:25,
+  humidity:20
+},
+{
+  id:3,
+  img:'../img/rain.png',
+  degree:27,
+  cityName:'Oran',
+  weatherMood:'rainy',
+  wind:10,
+  humidity:70
+},
+{
+  id:4,
+  img:'../img/windy.png',
+  degree:20,
+  cityName:'Tindouf',
+  weatherMood:'windy',
+  wind:90,
+  humidity:10
+},
+{
+  id:5,
+  img:'../img/helfSunny.png',
+  degree:16,
+  cityName:'Stif',
+  weatherMood:'half sunny',
+  wind:15,
+  humidity:5
+}]

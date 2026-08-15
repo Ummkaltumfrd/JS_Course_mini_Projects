@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drag & Drop</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container{
+     width: 100%;
+     height: 100vh;
+     background: linear-gradient(#472884,#590462);
+     display: flex;
+     justify-content: center;
+     align-items: center;
+    }
+    #left,#right{
+      width: 200px;
+      height: 250px;
+      border: 1px dashed #fff;
+      margin: 10px ;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .list{
+      width: 90%;
+      min-height: 30px;
+      background-color: #b186ad;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+    }
+  </style>
+</head>
+<body>
+   <div class="container">
+    <div id="left">
+      <span class="list" draggable="true">The first item</span>
+      <span class="list" draggable="true">The second item</span>
+      <span class="list" draggable="true">The third item</span>
+      <span class="list" draggable="true">The fourth item</span>
+    </div>
+    <div id="right"></div>
+   </div>
+
+   <script>
+    let left=document.getElementById('left');
+    let right=document.getElementById('right');
+    let lists=document.getElementsByClassName('list');
+
+   for(list of lists){
+    list.addEventListener('dragstart',function(e){
+      let selected =e.target;
+
+      right.addEventListener('dragover',function(e){
+        e.preventDefault();
+      })
+
+      right.addEventListener('drop',function(e){
+        right.appendChild(selected);
+        selected='null'
+      })
+
+      
+      left.addEventListener('dragover',function(e){
+        e.preventDefault();
+      })
+
+      left.addEventListener('drop',function(e){
+        left.appendChild(selected);
+        selected='null'
+      })
+      
+    })
+   }
+   </script>
+</body>
+</html>

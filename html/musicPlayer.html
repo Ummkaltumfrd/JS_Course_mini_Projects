@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <script src="https://kit.fontawesome.com/44ae5ce3f7.js" crossorigin="anonymous"></script>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container{
+      background: #333;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    }
+    .music-player{
+      width: 400px;
+      background-color: #ba3636;
+      padding: 25px 35px;
+      text-align: center;
+      border-radius: 5px;
+    }
+    nav{
+     display: flex;
+     justify-content: space-between;
+     margin-bottom: 30px;
+    }
+    nav .circle{
+      width: 40px;
+      height: 40px;
+      line-height: 21px;
+      background-color: white;
+      border-radius: 50%;
+      padding:10px;
+      color: #6a3333;
+      box-shadow: 0 5px 10px rgba(103, 11, 4, 0.669);
+      cursor: pointer;
+    }
+    .song-img{
+      width: 220px;
+      border-radius: 50%;
+      border: 8px solid #fff;
+      box-shadow: 0 10px 60px rgb(165, 58, 58);
+    }
+    .music-player h1{
+      color: #fff;
+      padding-top: 10px;
+    }
+    #proccess{
+     -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background-color: #912525;
+      cursor: pointer;
+      margin: 40px 0;
+    }
+    #proccess::-webkit-slider-thumb{
+      -webkit-appearance: none;
+      background-color: #6a3333;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 5px 5px rgba(103, 11, 4, 0.669);
+    }
+    .controls{
+      display: flex;
+      justify-content:space-around;
+      align-items: center;
+    }
+      .controls i{
+     width: 50px;
+      height: 50px;
+      line-height: 30px;
+      background-color: white;
+      border-radius: 50%;
+      padding:10px;
+      color: #6a3333;
+      box-shadow: 0 5px 10px rgba(103, 11, 4, 0.669);
+      cursor: pointer;
+      margin-bottom: 30px;
+      }
+      .controls i:nth-child(2){
+        background-color: #ff0000;
+       color: #fff;
+       transform: scale(1.7);
+     
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+     <div class="music-player">
+      <nav>
+           <div class="circle">
+       <i class="fa-solid fa-angle-left"></i>
+       </div>
+          <div class="circle">
+        <i class="fa-solid fa-bars"></i>
+       </div>
+      </nav>
+      <img src="../img/BABYMONSTER-Like-That.jpeg" class="song-img">
+      <h1>Like That</h1>
+      <p>BABYMONSTER ft. G-dragon</p>
+
+     <audio id="song">
+      <source src="../audio/BABYMONSTER - _LIKE THAT_ (Official Audio)(M4A_128K).m4a" type="audio/mp4">
+     </audio>
+
+      <input type="range" value="0" id="proccess">
+      <div class="controls">
+        <i class="fa-solid fa-backward"></i>
+        <i class="fa-solid fa-play" onclick="playSong()" id="ctrlIcon"></i>
+        <i class="fa-solid fa-forward"></i>
+      </div>
+     </div>
+  </div>
+
+  <script>
+   const song=document.getElementById('song');
+   const proccess =document.getElementById('proccess');
+   const ctrlIcon =document.getElementById('ctrlIcon');
+
+   song.onloadedmetadata =function(){
+    proccess.max =song.duration;
+    proccess.value=song.currentTime;
+   }
+ 
+   function playSong(){
+      if(ctrlIcon.classList.contains('fa-pause')){
+        song.pause();
+        ctrlIcon.classList.remove('fa-pause');
+          ctrlIcon.classList.add('fa-play');
+      }else{
+        song.play();
+         ctrlIcon.classList.add('fa-pause');
+        ctrlIcon.classList.remove('fa-play');
+         
+      }
+   }
+
+
+    setInterval(()=>{
+      proccess.value=song.currentTime;
+    },500)
+
+    proccess.oninput =function(){
+      song.play();
+      song.currentTime=proccess.value;
+           ctrlIcon.classList.add('fa-pause');
+        ctrlIcon.classList.remove('fa-play');
+     
+    }
+    
+
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working Email Subscription</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .hero{
+      width: 100%;
+      height: 100vh;
+      background-image:  linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)),url('../img/background.png'); ;
+      background-size: cover;
+      background-position: center;
+      padding: 10px 10%;
+      color: #fff;
+    }
+    .hero h1{
+      margin-top: 30px;
+      font-size: 50px;
+    }
+    .hero h3{
+   margin-top: 15%;
+   font-weight: 400;
+    font-size: 30px;
+    }
+    .hero p{
+      margin: 10px 0 50px;
+    }
+    form{
+      background-color: #fff;
+      display: flex;
+      width: fit-content;
+    }
+    form input{
+      padding: 10px 20px;
+      border: 0;
+      outline: 0;
+      width: 400px;
+      height: 70px;
+      font-size: 16px;
+    }
+    form button{
+      background-color: rgb(40, 165, 42);
+      border: 0;
+      outline: 0;
+      width: 100px;
+      height: 70px;
+      cursor: pointer;
+    }
+    .hero span {
+      color: rgb(63, 168, 63);
+      font-size: 14px;
+      margin-top: 15px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h3>Coming Soon!</h3>
+    <h1>Our Brand New<br>
+    Website Is On It's Way</h1>
+    <p>Subscribe for more details</p>
+
+    <form name='submit-to-google-sheet'>
+      <input type="email" name="Email" placeholder="Enter your email" required>
+      <button type="submit"><img src="../img/send-icon.png" width="35px"></button>
+    </form>
+    <span id="check"></span>
+  </div>
+
+  <script>
+    let check=document.getElementById('check');
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyvv7B0Ae0qBQs4WkQsLli-KJvV4uhhM5AWhLgZSCzWrMswjHrEN0UhD7jD_ZHn-Lav/exec'
+  const form = document.forms['submit-to-google-sheet']
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+          check.innerHTML=`Thank You For Subscription!`;
+         setTimeout(() => {
+          check.innerHTML='';
+         }, 5000);
+         form.reset();
+      })
+      .catch(error => console.error('Error!', error.message))
+  })
+  /// this code is correct but in the google sheet there is no any email even if I sent it.
+  </script>
+</body>
+</html>

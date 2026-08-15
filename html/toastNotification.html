@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast Notification</title>
+   <script src="https://kit.fontawesome.com/44ae5ce3f7.js" crossorigin="anonymous"></script>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: rgb(193, 226, 200);
+    }
+    .buttons{
+    margin: 30px;
+    }
+    button{
+      padding: 10px;
+      margin: 5px;
+      background-color: rgb(161, 234, 177);
+      color: white;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 20px;
+      border-radius: 5px;
+    }
+   #toastBox{
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 20px;
+   }
+  .toast{
+    width: 300px;
+    height: 50px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 19px;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.306);
+    position: relative;
+    transform: translateX(100%); 
+    animation: moveleft 0.5s linear forwards;
+  }
+   
+   @keyframes moveleft {
+      100%{
+      transform: translateX(0);
+      }
+   }
+
+  .toast::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: green;
+     animation: anim 6s linear forwards; 
+  }
+  @keyframes anim{
+    100%{
+      width: 0;
+    }
+  }
+  .toast.error::after{
+    background-color: red;
+  }
+  .toast.invalid::after{
+  background-color: orange;
+  }
+  .toast i{
+    margin: 0 20px;
+    font-size: 25px;
+    color: green;
+  }
+  .toast.error i{
+   color: red;
+  }
+  .toast.invalid i{
+   color: orange;
+  }
+  </style>
+</head>
+<body>
+
+  <div class="buttons">
+    <button onclick="showToast(success)">Success</button>
+    <button onclick="showToast(error)">Error</button>
+    <button onclick="showToast(invalid)">Invalid</button>
+  </div>
+
+  <div id="toastBox">
+
+  </div>
+
+  <script>
+ const toastBox =document.getElementById('toastBox');
+ let success='<i class="fa-solid fa-check"></i> Successfly submitted';
+ let error =' <i class="fa-solid fa-xmark"></i> Please fix the error!';
+ let invalid=' <i class="fa-solid fa-exclamation"></i> Invalid input, check again ';
+
+    function showToast(msg){
+     let toast =document.createElement('div');
+   toast.classList.add('toast');
+  toast.innerHTML=msg;
+  toastBox.appendChild(toast); 
+
+  if(msg.includes('error')){
+     toast.classList.add('error');
+  }else if(msg.includes('Invalid')){
+     toast.classList.add('invalid');
+  }
+
+  setTimeout(()=>{
+    toast.remove();
+  },6000)  
+    }
+  </script>
+</body>
+</html>

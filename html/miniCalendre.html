@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Calendre</title>
+  <style>
+    *{
+      padding:0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container{
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(45deg,#245672,#562808);
+      display:flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .calender{
+      width: 300px;
+      height: 250px;
+       background-color: #fff;
+       border-top-left-radius: 10px;
+       border-bottom-left-radius: 10px;
+       display: flex;
+       justify-content: center;
+    }
+    .left,.right{
+      width: 50%;
+      height: 100%;
+        display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+       font-size: 25px;
+    }
+    .left{
+      width: 58%;
+    }
+    .right{
+      width: 42%;
+      background-color: #9f1e07;
+      color: #fff;
+      gap: 3px;
+    }
+    #date{
+      font-size: 90px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+     <div class="calender">
+      <div class="left">
+          <p id="date">01</p>
+          <p id="day">Tuesday</p>
+      </div>
+
+      <div class="right">
+        <p id="month">June</p>
+        <p id="year">2023</p>
+      </div>
+     </div>
+
+  </div>
+
+  <script>
+    let date=document.getElementById('date');
+    let day=document.getElementById('day');
+    let month=document.getElementById('month');
+    let year=document.getElementById('year');
+
+    let today=new Date();
+
+  const weekDate=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+  const allMonths=['Janurary','Februry','March','April','May','June','July','Augest','Sebtember','October','November','December'];
+
+     date.innerHTML=today.getDate();
+     day.innerHTML=weekDate[today.getDay()]; 
+     month.innerHTML=allMonths[today.getMonth()];
+     year.innerHTML=today.getFullYear();
+  </script>
+</body>
+</html>

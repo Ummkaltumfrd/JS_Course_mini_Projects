@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather</title>
+  <style>
+      *{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body{
+  background-color: #222;
+}
+p{
+  color: rgb(0, 0, 0);
+  font-size: 20px;
+  font-weight: 500;
+  padding: 1px;
+  text-align: start;
+}
+.container{
+  width: 90%;
+  max-width: 470px;
+  padding: 40px 35px;
+  margin: 100px auto 0;
+  border-radius: 20px;
+  background:linear-gradient(135deg,#f9d8f6,#908bb1);
+  text-align: center;
+}
+.search{
+  display: flex;
+  align-items:center;
+  justify-content: space-between;
+  width: 100%;
+}
+.search input{
+border: none;
+padding: 10px;
+border-radius: 20px;
+outline: 0;
+}
+.search button{
+  border: none;
+padding: 10px 14px;
+border-radius: 20px;
+cursor: pointer;
+}
+.weather{
+  padding: 20px;
+}
+.weather h1{
+  color: white;
+  font-size: 45px;
+}
+.weather h2{
+   color: white;
+  font-size: 40px ;
+}
+.image{
+  margin: 10px;
+}
+.details{
+  display: flex;
+  justify-content: space-around;
+}
+.error{
+    color: rgb(255, 255, 255);
+  font-size: 20px;
+  font-weight: 500;
+  padding: 10px;
+  text-align: start;
+}
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+        
+  </div>
+
+  
+  <script src="../js/weatherApp.js" type="module"></script>
+</body>
+</html>

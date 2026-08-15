@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Menu</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container{
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(#839b7f,#343928);
+      display:flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .select{
+      width: 300px;
+      height: 100px;
+    }
+    .selectBox{
+      background-color: #ffffffbb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .selectBox img{
+      width: 15px;
+     transition: transform 0.5s;
+    }
+    #list{
+      margin: 10px;
+
+    }
+    .options{
+      background-color: #ffffffbb;
+      padding: 10px 0 20px 60px ;
+      border-bottom: 1px solid #343928;
+      border-radius:4px;
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+    }
+    .options img{
+      width: 19px;
+      position: absolute;
+      top: 12px;
+      left: 25px;
+    
+    }
+    .rotation{
+      transform: rotate(180deg);
+    }
+    .options:hover{
+      background-color: #fff;
+    }
+    .hiden{
+      visibility: hidden;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+     <div class="select">
+       <div class="selectBox">
+          <p id="selectText">Select Socail Media</p>
+          <img src="../img/arrow1.png" id="icon">
+       </div>
+       <div id="list" class="hiden">
+        <ul>
+          <li class="options">
+            <img src="../img/facebook.png" >
+            <p>Facebook</p>
+          </li>
+
+            <li class="options">
+            <img src="../img/youtube.png" >
+            <p>Youtube</p>
+          </li>
+
+            <li class="options">
+            <img src="../img/instagram.png">
+            <p>Instagram</p>
+          </li>
+
+            <li class="options">
+            <img src="../img/twitter.png">
+            <p>Twitter</p>
+          </li>
+
+            <li class="options">
+            <img src="../img/pinterest.png">
+            <p>Pinterest</p>
+          </li>
+
+            <li class="options">
+            <img src="../img/whatsapp.png">
+            <p>WhatsApp</p>
+          </li>
+          
+        </ul>
+       </div>
+     </div>
+  </div>
+
+  <script>
+    const selectBox=document.querySelector('.selectBox');
+    const selectText =document.getElementById('selectText');
+    const options=document.getElementsByClassName('options');
+    const list =document.getElementById('list');
+    const icon=document.getElementById('icon');
+
+    selectBox.onclick=function(){
+      list.classList.toggle('hiden');
+      icon.classList.toggle('rotation');
+    }
+
+    for(option of options){
+      option.onclick=function(){
+      selectText.innerHTML=this.textContent;
+      list.classList.toggle('hiden');
+      icon.classList.toggle('rotation');
+      }
+    }
+  </script>
+</body>
+</html>

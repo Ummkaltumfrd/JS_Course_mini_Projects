@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Background</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .container{
+      width: 100%;
+      height: 100vh;
+      background-color: aliceblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .img-box{
+      width: 60%;
+    position: relative;
+    margin: auto;
+    line-height: 0;
+    background-image: url('../img/background.png');
+    overflow: hidden;
+    }
+    .img-wrap{
+      width: 20px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+    span{
+    width:1px;
+    height: 100%;
+    background-color: #fff;
+    cursor: ew-resize;
+    position: absolute;
+    top: 0;
+    left: 20px;
+    }
+    .line{
+      width: 40px;
+     position: absolute;
+     top: 50%;
+     margin-left: -20px;
+     margin-top: -20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="img-box">
+      <img src="../img/transparent.png" width="100%">
+        
+      <div class="img-wrap">
+        <img src="../img/original.jpg" id="originalImg" >
+      </div>
+      <span id="arrow">
+        <img src="../img/arrow.png" class="line" >
+      </span>
+    </div>
+  </div>
+  
+   <script>
+    var imgBox=document.querySelector('.img-box');
+    var imgWrap=document.querySelector('.img-wrap');
+    var originalImg=document.getElementById('originalImg');
+    var line =document.getElementById('arrow');
+
+    originalImg.style.width=imgBox.offsetWidth+'px';
+    var spaceLeft=imgBox.offsetLeft;
+
+
+     imgBox.onmousemove=function(e){
+      boxWidth= (e.pageX - spaceLeft) + 'px';
+       imgWrap.style.width=boxWidth;
+       line.style.left=boxWidth;
+     }
+   </script>
+
+</body>
+</html>

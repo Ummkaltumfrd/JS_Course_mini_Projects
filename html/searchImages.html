@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Images</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: rgb(148, 189, 224);
+      width: 100%;
+      height: 100vh;
+
+    }
+    h1{
+      color: #fff;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #search-form{
+      width: 90%;
+      max-width: 400px;
+      background-color: #eeeeeea5;
+      border-radius: 5px;
+      margin: 100px auto;
+      display: flex;
+      justify-content: space-between;
+    }
+    #search-form input{
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background-color: #eeeeeea5;
+      padding: 20px;
+      border-radius: 5px;
+    }
+    #search-form button{
+      padding: 10px;
+      border: 0;
+      outline: 0;
+      background-color: #dc741f;
+      color: #fff;
+     border-top-right-radius: 5px;
+     border-bottom-right-radius: 5px;
+     cursor: pointer;
+    }
+    #show-more{
+      background-color: #dc741f;
+      color: #fff;
+      border: 0;
+      outline: 0;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+      cursor: pointer;
+      margin: 10px auto 100px;
+    }
+    #search-results{
+      width: 90%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: auto;
+    }
+        #search-results img{
+          width: 100%;
+          height: 230px;
+          object-fit: cover;
+        }
+        
+  </style>
+</head>
+<body>
+  <h1>Image Search Engine</h1>
+  <form id="search-form">
+    <input type="text" id="search-input" placeholder="Search for anything.....">
+    <button>Search</button>
+  </form>
+  <div id="search-results"></div>
+  <button id="show-more">Show More</button>
+
+  <script>
+
+    const accessKey='AHoBvM2ollg7I2vT2sXlOQ8mrskdlT0pHtzhCK5FcRc';
+    const searchForm=document.getElementById('search-form');
+    const searchInput=document.getElementById('search-input');
+    const searchResults=document.getElementById('search-results');
+    const showMore=document.getElementById('show-more');
+
+
+    let keyWord='';
+    let page=1;
+
+    async function SearchImg(){
+      keyWord=searchInput.value;
+    let url=`https://api.unsplash.com/search/photos?page=${page}&query=${keyWord}&client_id=${accessKey}&per_page=12`; 
+
+      const response=await fetch(url);
+
+      const data= await response.json();
+      const results=data.results;
+
+      if(page===1){
+        searchResults.innerHTML='';
+      }
+
+     results.map((result)=>{
+        const image=document.createElement('img');
+        image.src=result.urls.small;
+        const link=document.createElement('a');
+        link.href=result.links.html;
+        link.target='_blank';
+
+        link.appendChild(image);
+        searchResults.appendChild(link);
+      })
+     showMore.style.display="block";
+
+    }
+  searchForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    page=1;
+    SearchImg();
+  })
+
+  showMore.addEventListener('click',()=>{
+    page++;
+    SearchImg();
+  })
+  </script>
+</body>
+</html>

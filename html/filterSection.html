@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filters Demo</title>
+  <style>
+  /* filter */
+#home .filters {
+  border: 1px solid #ddd;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-family: Arial, sans-serif;
+}
+
+#home .filters div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+#home .filters strong {
+  font-weight: 600;
+  color: #444;
+  margin-right: 10px;
+  font-size: 15px;
+  min-width: 90px;
+}
+
+#home .filters button {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+  cursor: pointer;
+  border-radius: 20px; /* pill style */
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+#home .filters button:hover {
+  background: #f0f0f0;
+  border-color: #aaa;
+}
+
+#home .filters button.active {
+  background: #30200c;
+  border-color: #30200c;
+  color: #fff;
+  font-weight: 600;
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+  <section id="home">
+    <div class="filters">
+      <div>
+        <strong>Category:</strong>
+        <button class="active">All</button>
+        <button>Men</button>
+        <button>Women</button>
+        <button>Kids</button>
+      </div>
+      <div>
+        <strong>Size:</strong>
+        <button>XS</button>
+        <button>S</button>
+        <button>M</button>
+        <button>L</button>
+        <button>XL</button>
+      </div>
+      <div>
+        <strong>Color:</strong>
+        <button>Black</button>
+        <button>White</button>
+        <button>Brown</button>
+        <button>Beige</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

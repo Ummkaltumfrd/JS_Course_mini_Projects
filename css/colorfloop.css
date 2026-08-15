@@ -1,0 +1,47 @@
+/* General */
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+h1{
+  text-align: center;
+  margin: 50px;
+}
+.colors{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4vw;
+ 
+}
+button{
+ border-radius: 6px;
+  padding: 20px;
+}
+.js-green{
+  background-color: rgb(151, 199, 151);
+  border: 1px solid green;
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+}
+.js-red{
+    background-color: rgb(199, 151, 151);
+  border: 1px solid rgb(128, 0, 0);
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+}
+.js-blue{
+    background-color: rgb(151, 175, 199);
+  border: 1px solid rgb(0, 62, 128);
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+}
+.js-random{
+   border: 1px solid rgb(255, 255, 255);
+    font-weight: 500;
+  font-size: 20px;
+}

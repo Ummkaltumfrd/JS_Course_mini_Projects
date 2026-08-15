@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plindrome Checker</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      margin: 25%;
+      background-color: rgb(226, 232, 232);
+    }
+    .container{
+      display: flex;
+      gap: 10px;
+    }
+    h1{
+      margin: 20px;
+      font-weight: 600;
+      font-size: 30px;
+    }
+    input,button{
+      padding: 20px;
+      border: 1px solid pink;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+   <h1>Palindrome Checker</h1> 
+  <div class="container">
+  <input type="text" placeholder="Enter a thing" class="js-input" onkeydown="handleInputKeydown(event)">
+  <button onclick="check()">Check</button>
+  </div>
+ 
+
+  <script>
+    function handleInputKeydown(event){
+      if(event.key==='Enter'){
+           check();
+      }
+    }
+    function check(){
+       const word =document.querySelector('.js-input').value;
+    const revWord=word.split('').reverse().join('');
+       if(word===revWord){
+        return alert(`This is a plindrome ${word}`);
+       }else{
+        return alert(`This is not a plindrome ${word}`);
+       }
+    }
+  </script>
+</body>
+</html>

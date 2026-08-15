@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+       background-color: rgb(2, 43, 79);
+    }
+    #app{
+      background-color: aliceblue;
+      width: 90%;
+      max-width: 600px;
+      margin: 100px auto 0;
+      padding: 40px;
+      border-radius: 10px;
+    }
+    #app h1{
+      color: rgb(2, 35, 63);
+      border-bottom: 1px solid #222;
+      padding-bottom: 20px;
+    }
+    #app h2{
+      color: rgb(2, 35, 63);
+      padding: 20px;
+      font-size: 20px;
+    }
+    .btn{
+    
+      width: 100%;
+      font-weight: 600;
+      border: 1px solid #2222228b;
+      display: block;
+      padding: 10px;
+      margin: 5px;
+      background-color: white;
+      color: rgb(2, 35, 63);
+      cursor: pointer;
+      transition: all 0,99s;
+      border-radius: 10px;
+    }
+    .btn:hover:not([disabled]){
+      background-color: #222;
+      color: aliceblue;
+    }
+    .btn:disabled{
+      cursor: none;
+    }
+    .btn:active{
+          background-color: #222222a4;
+      color: aliceblue;
+    }
+    #nextBtn{
+      padding: 10px 30px;
+      margin-top: 20px;
+      display: block;
+      cursor: pointer;
+      border: none;
+     border-radius: 10px;
+     background-color: rgb(2, 35, 63);
+     color: aliceblue;
+     margin: 20px auto 0;
+    }
+    
+    .correct{
+      background-color: #6d866c;
+    }
+    .inCorrect{
+      background-color: #bc8686;
+    }
+    .score{
+      padding: 10px;
+      font-size: 20px;
+      color: rgb(2, 35, 63);
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="app">
+     <h1>Simple Quiz</h1>
+     <div id="quiz">
+      <h2 id="question">1.The question provided?</h2>
+     <div id="answer-buttons">
+      <button class="btn">Answer 1</button>
+      <button class="btn">Answer 2</button>
+      <button class="btn">Answer 3</button>
+      <button class="btn">Answer 4</button>
+     </div>
+     <button id="nextBtn">Next</button>
+  </div>
+   </div>
+
+  <script>
+
+   const questions=[
+    {
+      question:'What is the bigest animal in the world ? ',
+      answer:[
+         { text: "Shark" , correct: 'false'},
+         { text: "Tiger" , correct: 'false'},
+         { text: "Elephant" , correct: 'true'},
+         { text: "mouse" , correct: 'false'},
+      ]
+    },
+  {
+      question:'What is the bigest animal in the world ? ',
+      answer:[
+         { text: "Shark" , correct: 'false'},
+         { text: "Tiger" , correct: 'false'},
+         { text: "Elephant" , correct: 'true'},
+         { text: "mouse" , correct: 'false'},
+      ]
+    }
+   ]
+   
+    const question= document.getElementById('question');
+    const answerButtons=document.getElementById('answer-buttons');
+    const nextButton=document.getElementById('nextBtn');
+
+   let currentQuestionIndex=0;
+   let score=0;
+    
+    function startQuiz(){
+        currentQuestionIndex=0;
+        score=0;
+        nextButton.innerHTML=`Next`;
+        showQuiz();
+    }
+
+    function showQuiz(){
+      resetState();
+  const currentElement=questions[currentQuestionIndex];
+    QuestionNo=currentQuestionIndex+1;
+      question.innerHTML=QuestionNo+`.`+currentElement.question;
+
+    currentElement.answer.forEach((answer)=>{
+     const button=document.createElement('button');
+     answerButtons.appendChild(button);
+     button.classList.add('btn');
+     button.innerHTML=answer.text;
+     if(answer.correct){
+      button.dataset.correct=answer.correct;
+     }
+     button.addEventListener('click',selectAnswer)
+    })
+    }
+
+   function resetState(){
+      nextButton.style.display='none';
+    while(answerButtons.firstChild){
+         answerButtons.removeChild(answerButtons.firstChild);
+      }
+   }
+
+    function selectAnswer(e){
+    const selectedAnswer=e.target; 
+console.log(selectAnswer);
+  const isCorrect =selectedAnswer.dataset.correct==='true';
+   console.log(isCorrect);
+  if(isCorrect){
+    selectedAnswer.classList.add('correct');
+    score++;
+  }else{
+      selectedAnswer.classList.add('inCorrect');
+  }
+   Array.from(answerButtons.children).forEach((button)=>{
+    if(button.dataset.correct==='true'){
+        button.classList.add('correct');
+        
+    }
+       button.disabled=true;
+   })
+   nextButton.style.display='block';
+    }
+   
+    function showScore(){
+      resetState();
+      question.innerHTML=`<p class="score">You scored ${score} out of ${questions.length}! </p>`;
+     nextButton.innerHTML=`Play Again`;
+     nextButton.style.display="block";
+    }
+
+    function handleNextButton(){
+      currentQuestionIndex++;
+      if(currentQuestionIndex<questions.length){
+        showQuiz();
+      }else{
+        showScore();
+      }
+    }
+
+  
+    nextButton.addEventListener('click',()=>{
+     if(currentQuestionIndex<questions.length){
+      handleNextButton();
+     }else{
+      startQuiz();
+     }
+    })
+
+    startQuiz();
+  </script>
+</body>
+</html>

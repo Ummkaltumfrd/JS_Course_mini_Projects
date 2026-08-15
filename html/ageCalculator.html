@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      font-family: 'Poppins',sans-serif;
+      box-sizing: border-box;
+    }
+    .container{
+      background:linear-gradient(135deg,#a78ac1,#5f3869) ;
+      width: 100%;
+      height: 100vh;
+    }
+    h1{
+      font-size: 40px;
+      font-weight: 600;
+      color: white;
+      padding: 10px;
+    }
+    h1 span{
+      color: #fff9a7;
+    }
+    .calculator{
+      display: flex;
+      flex-direction: column;
+      padding: 250px 150px;
+    }
+    .input-box{
+      background-color: rgba(255, 255, 255, 0.313);
+      width: 30%;
+      padding: 10px;
+      margin: 10px 20px;
+      display: flex;
+      justify-content: space-around;
+      border-radius: 10px;
+    }
+    button,input{
+     border: none;
+     padding: 10px;
+     font-weight: 600;
+     border-radius:10px;
+    }
+    button{
+      background-color: #fff787;
+      cursor: pointer;
+      width: 30%;
+    }
+    input{
+      width: 60%;
+      position: relative;
+    }
+    .input-box input::-webkit-calendar-picker-indicator{
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      height: auto;
+      position: absolute;
+      background-position:calc(97%);
+      background-size: 25px;
+      cursor: pointer;
+    }
+    .age{
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="calculator">
+      <h1>JavaScript <br><span>Age Calculator</span></h1>
+      <div class="input-box">
+        <input type="date" id="date">
+        <button onclick="calculateAge()">calculate</button>
+      </div>
+      <p class="age js-output"></p>
+    </div>
+  </div>
+
+  <script>
+     let Dat =document.getElementById('date');
+     Dat.max=new Date().toISOString().split("T")[0];
+     const text =document.querySelector('.js-output');
+
+  function getMonthInDays(y,m){
+   return new Date(y,m,0).getDate();
+  }
+
+function calculateAge() {
+  if (!Dat.value) {
+    text.textContent = `enter the age please!`;
+    return;
+  }
+
+  let birthDate = new Date(Dat.value);
+  let d1 = birthDate.getDate();
+  let m1 = birthDate.getMonth() + 1;
+  let y1 = birthDate.getFullYear();
+
+  let today = new Date();
+  let d2 = today.getDate();
+  let m2 = today.getMonth() + 1;
+  let y2 = today.getFullYear();
+
+  let d3, m3, y3;
+
+  y3 = y2 - y1;
+
+  if (m1 > m2) {
+    y3--;
+    m3 = 12 + m2 - m1;
+  } else {
+    m3 = m2 - m1;
+  }
+
+  if (d1 > d2) {
+    m3--;
+    d3 = getMonthInDays(y2, m2 - 1) - (d1 - d2);
+  } else {
+    d3 = d2 - d1;
+  }
+
+  if (m3 < 0) {
+    m3 += 12;
+    y3--;
+  }
+
+  text.innerHTML = `Your age is ${y3} years and ${m3} months and ${d3} days`;
+}
+  </script>
+</body>
+</html>

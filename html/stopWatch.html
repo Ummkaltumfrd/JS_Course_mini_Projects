@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stop Watch</title>
+</head>
+<body>
+  <h1>Stop Watch</h1>
+  <p id="time">00:00</p>
+  <button onclick="startTime()">Start</button>
+  <button onclick="stopTime()">Stop</button>
+  <button onclick="resetTime()">Reset</button>
+  <script>
+    secondElement=0;
+    let interval=null;
+    const time =document.getElementById('time');
+
+   function padStart(value){
+      return  String(value).padStart(2,"0");
+   }
+
+    function timer(){
+      secondElement++;
+       setTime();
+    }
+    function setTime(){
+      const minutes=Math.floor(secondElement/60);
+      const seconds =Math.floor(secondElement%60);
+        time.innerHTML=`${padStart(minutes)}:${padStart(seconds)}`;
+    }
+    function startTime(){
+      if(interval){clearInterval(interval)}
+      interval = setInterval(timer,1000)
+    }
+
+    function stopTime(){
+       clearInterval(interval);
+    }
+
+    function resetTime(){
+      if(interval){stopTime;} 
+      secondElement=0;
+      setTime();
+    }
+
+  </script>
+</body>
+</html>

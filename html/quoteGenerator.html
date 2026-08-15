@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background: #bbc6fa;
+    }
+    .container{
+      background-color: white;
+      width: 700px;
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 10px 20px 0px rgba(0, 0, 0, 0.176);
+    }
+    h1{
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .container h1::after{
+      content: '';
+      width: 75px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgb(23, 124, 229);
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .container blockquote{
+      font-size: 26px;
+      min-height: 110px;
+    }
+       .container blockquote::after,   .container blockquote::before{
+        content: ' " ';
+       }
+       .container span{
+          display: block;
+          margin-top: 10px;
+          float: right;
+          position: relative;
+       }
+       .container span::before{
+        content: '';
+        width: 20px;
+        height: 2px;
+        background-color: rgb(23, 124, 229);
+        position: absolute;
+        left:-110%;
+        top:50%;
+       }
+       .container div{
+        width: 100%;
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+       }
+       .container button{
+        background: rgb(23, 124, 229);
+        color: white;
+        border-radius: 25px;
+        border: 1px solid rgb(23, 124, 229);
+        width: 150px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 5px;
+        cursor: pointer;
+       }
+       .container button img{
+        width: 35px;
+        margin-right: 8px;
+        margin-top: 3px;
+       }
+       .container button:nth-child(2){
+        background-color: transparent;
+        color: #333;
+       }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Advice of the day</h1>
+    <blockquote id="quote">loading.....</blockquote>
+    <span id="auther">loading.....</span>
+    <div>
+  <button onclick="quoteGenerator(api_url)">New Advice</button>
+  <button onclick="openTweet()"><img src="../img/tweet.webp">Tweet</button>
+    </div>
+  </div>
+
+  <script>
+    const quote =document.getElementById('quote');
+    const auther =document.getElementById('auther');
+    let api_url='https://api.adviceslip.com/advice';
+
+    async function quoteGenerator(url){
+
+     const response =await fetch(url);
+     var data =await response.json();
+     console.log(data);
+ 
+     quote.innerHTML=data.slip.advice;
+     auther.innerHTML=data.slip.id; 
+     }
+     quoteGenerator(api_url);
+
+     function openTweet(){
+      window.open('https://twitter.com/intent/tweet?text='+quote.content+'---by'+auther.innerHTML,'Tweet Window','width=600 , height=300');
+     }
+  </script>
+</body>
+</html>

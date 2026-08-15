@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Galleray</title>
+  <script src="https://kit.fontawesome.com/44ae5ce3f7.js" crossorigin="anonymous"></script>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: aliceblue;
+    }
+    .gallery{
+      width: 900px;
+      display: flex;
+      overflow-x: scroll;
+    }
+    .gallery div{
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto auto auto;
+      gap: 20px;
+      padding: 10px;
+      flex: none;
+    }
+    .gallery div img{
+      width: 100%;
+       filter: grayscale(100);
+       transition: transform 0.5s;
+    }
+    .gallery::-webkit-scrollbar{
+      display: none;
+    }
+    .gallery-wrap{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10% auto;
+    }
+    i{
+      background-color: rgb(158, 187, 212);
+      padding: 14px;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      margin: 15px;
+    }
+      .gallery div img:hover{
+        filter: grayscale(0);
+        cursor: pointer;
+        transform: scale(1.1);
+      }
+  </style>
+</head>
+<body>
+  <div class="gallery-wrap">
+<i class="fa-solid fa-arrow-left" id="back"></i>
+      <div class="gallery">
+    <div>
+      <img src="../img/BABYMONSTER-Like-That.jpeg" width="350px">
+      <img src="../img/rain.png" width="350px">
+      <img src="../img/sun.png" width="350px">
+    </div>
+     <div>
+      <img src="../img/cloudy.png"width="350px">
+      <img src="../img/helfSunny.png" width="350px">
+      <img src="../img/windy.png" width="350px">
+    </div>
+  </div>
+   <i class="fa-solid fa-arrow-right" id="next"></i>
+  </div>
+
+  <script>
+    let scrollContainer=document.querySelector('.gallery');
+    let back=document.getElementById('back');
+    let next=document.getElementById('next');
+
+    scrollContainer.addEventListener('wheel',(evt)=>{
+    evt.preventDefault();
+    scrollContainer.scrollLeft+=evt.deltaY;
+    scrollContainer.style.scrollBehavior='auto';
+   }) 
+
+   back.addEventListener('click',()=>{
+    scrollContainer.style.scrollBehavior='smooth';
+    scrollContainer.scrollLeft-=200;
+   })
+
+   
+   next.addEventListener('click',()=>{
+    scrollContainer.style.scrollBehavior='smooth';
+    scrollContainer.scrollLeft+=200;
+   })
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <style>
+    *{
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body{
+      background-color: #fff0f8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .container{
+      padding: 10px;
+      margin: 50px auto ;
+      background-color: white;
+      width: 80%;
+      display: flex;
+      justify-content: space-between;
+    }
+.noteContainer {
+  background-color: #ffffff;
+  width: 80%;
+  display: flex;
+  flex-direction: column-reverse; 
+  border-radius: 10px;
+  justify-content: start;
+  align-items: center;
+  padding: 10px;
+  gap: 10px;
+  overflow-y: auto;
+}
+    .box{
+      background-color: rgb(177, 178, 181);
+      width: 80%;
+      min-height: 100px;
+      color: #ffffff;
+      padding: 10px;
+      margin: 10px;
+      outline: none;
+      position: relative;
+      border-radius: 10px;
+    }
+    .image{
+      position: absolute;
+      bottom:15px;
+      right: 15px;
+      width:25px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    input{
+      border: none;
+      outline: none;
+    }
+    button{
+      border: none;
+      background-color: #dcced6;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="container">
+  <h1>My Notes</h1>
+  <input type="text" placeholder="write to remember!" class="js-note-input">
+  <button onclick="addNote()" onkeydown="handleTheKeydown(event)">Add</button>
+  </div>
+  <div class="noteContainer">
+  </div>
+
+
+  <script>
+    const notes=document.querySelector('.noteContainer');
+    const deleteBtn =document.querySelector('.image');
+
+        function saveToStorage(){
+      localStorage.setItem('notes',notes.innerHTML);
+    }
+
+    function showNotes(){
+      notes.innerHTML=localStorage.getItem('notes');
+    }
+
+    function addNote(){
+      const input =document.querySelector('.js-note-input');
+      let words=input.value;
+      let box =document.createElement('p');
+      box.classList.add('box');
+      box.setAttribute('contenteditable','true');
+      let img =document.createElement('img');
+      img.src='../img/deleteBtn.webp';
+      img.classList= 'image';
+      box.innerHTML=`${words}`; 
+      notes.appendChild(box).appendChild(img);
+      input.value='';
+      saveToStorage();
+    }
+
+     notes.addEventListener('click',function(e){ if( e.target.tagName==='IMG'){
+          e.target.parentElement.remove();
+         saveToStorage();
+     }
+         notes.addEventListener('keyup', function(e) {
+       if (e.target.tagName==='P') {
+           saveToStorage();
+        }
+      });
+
+     notes.addEventListener('input', function(e) {
+       if (e.target.classList.contains('box')) {
+         saveToStorage();
+          }
+         });
+
+     })
+
+     document.addEventListener("onkeydown",event=>{
+      if(event.key==='Enter'){
+        document.execCommand('insertLineBreak');
+        event.preventDefault();
+      }
+     })
+
+     function handleTheKeydown(event){
+         if(event.key==='Enter'){
+         addNote();
+      }
+     }
+
+    showNotes();
+
+  </script>
+</body>
+</html>
